@@ -5,6 +5,7 @@ import pandas as pd
 import numpy as np
 import joblib
 import matplotlib.pyplot as plt
+import io
 from groq import Groq
 
 # Page configuration
@@ -187,8 +188,8 @@ uploaded_file = st.file_uploader(
 
 if uploaded_file is not None:
     try:
-        las = lasio.read(uploaded_file)
-        well_data = las.df().reset_index()
+        las_content = uploaded_file.getvalue().decode("utf-8", errors="replace")
+        las = lasio.read(io.StringIO(las_content))
 
         # Standardise curve names
         well_data.columns = [
