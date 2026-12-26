@@ -1,0 +1,8 @@
+streamlit
+lasio
+pandas
+numpy
+joblib
+matplotlib
+scikit-learn
+groq
