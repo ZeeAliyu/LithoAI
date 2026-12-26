@@ -145,11 +145,23 @@ st.write(
 st.divider()
 
 # Load trained model and configuration
+from huggingface_hub import hf_hub_download
+
 @st.cache_resource
 def load_model():
-    model = joblib.load("lithoai_random_forest.pkl")
-    config = joblib.load("lithoai_config.pkl")
+    model_path = hf_hub_download(
+        repo_id="ZeeAliyu/Lithoai-model",
+        filename="lithoai_random_forest.pkl"
+    )
+
+    model = joblib.load(model_path)
+
+    with open("lithoai_config.pkl", "rb") as f:
+        config = joblib.load(f)
+
     return model, config
+
+model, config = load_model()
 
 try:
     model, config = load_model()
