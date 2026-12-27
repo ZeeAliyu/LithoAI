@@ -429,11 +429,12 @@ if uploaded_file is not None:
                     loc="lower center",
                     ncol=4,
                     bbox_to_anchor=(0.5, -0.02),
-                    frameon=False,
+                    frameon=True,
+                    facecolor="white",
+                    edgecolor="#CCCCCC",
                     fontsize=9,
-                    labelcolor="white"
+                    labelcolor="#222222"
                 )
-
                 plt.tight_layout(rect=[0, 0.10, 1, 1])
 
                 st.pyplot(fig)
