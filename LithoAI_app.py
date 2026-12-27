@@ -5,6 +5,7 @@ import pandas as pd
 import numpy as np
 import joblib
 import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
 import io
 from groq import Groq
 
@@ -375,11 +376,32 @@ if uploaded_file is not None:
                     depth_edges[0] = depths[0] - (depths[1] - depths[0]) / 2
                     depth_edges[-1] = depths[-1] + (depths[-1] - depths[-2]) / 2
 
-                    lithology_to_code = {name: code for code, name in lithology_names.items()}
-                    predicted_codes = plot_data["Predicted Lithology"].map(lithology_to_code).to_numpy()
+                    lithology_to_code = {
+                        name: code for code, name in lithology_names.items()
+                    }
+
+                    predicted_codes = (
+                        plot_data["Predicted Lithology"]
+                        .map(lithology_to_code)
+                        .to_numpy()
+                    )
+
                     lithology_codes = sorted(lithology_names.keys())
-                    lithology_colours = plt.cm.tab20(np.linspace(0, 1, len(lithology_codes)))
+
+                    lithology_colours = plt.cm.tab20(
+                        np.linspace(0, 1, len(lithology_codes))
+                    )
+
                     colour_map = dict(zip(lithology_codes, lithology_colours))
+
+                    # Create lithology colour legend
+                    legend_handles = [
+                        Patch(
+                            facecolor=colour_map[code],
+                            label=lithology_names[code]
+                        )
+                        for code in lithology_codes
+                    ]
 
                     for i, code in enumerate(predicted_codes):
                         axes[4].axhspan(
@@ -392,12 +414,31 @@ if uploaded_file is not None:
                 axes[4].set_title("Predicted Lithology")
                 axes[4].set_xticks([])
                 axes[4].set_xlabel("Rock Type")
+
                 axes[0].set_ylabel("Depth (m)")
                 axes[0].invert_yaxis()
 
-                fig.suptitle("Well Log Curves and Predicted Lithology", fontsize=14)
-                plt.tight_layout()
+                fig.suptitle(
+                    "Well Log Curves and Predicted Lithology",
+                    fontsize=14
+                )
+
+                # Display lithology colour legend
+                fig.legend(
+                    handles=legend_handles,
+                    loc="lower center",
+                    ncol=4,
+                    bbox_to_anchor=(0.5, -0.02),
+                    frameon=False,
+                    fontsize=9,
+                    labelcolor="white"
+                )
+
+                plt.tight_layout(rect=[0, 0.10, 1, 1])
+
                 st.pyplot(fig)
+                plt.close(fig)
+                    
                 plt.close(fig)
 
                 # Groq Assistant
