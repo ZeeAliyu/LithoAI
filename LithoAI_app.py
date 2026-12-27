@@ -191,6 +191,9 @@ if uploaded_file is not None:
         las_content = uploaded_file.getvalue().decode("utf-8", errors="replace")
         las = lasio.read(io.StringIO(las_content))
 
+        # Convert LAS data into a DataFrame
+        well_data = las.df().reset_index()
+
         # Standardise curve names
         well_data.columns = [
             str(column).strip().upper()
